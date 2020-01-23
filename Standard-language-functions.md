@@ -60,75 +60,135 @@ by col (i.e. a value between 0 & 15).
 * `setcolor(0);`
 
 ## Working with sprites
-int spritegetvalue(int n, int type);
+### int spritegetvalue(int n, int type);
+returns the value for the Sprite specified in n, according to the type.
+* `x = spritegetvalue(1, S_LIVES);`
 
-void spritesetvalue(int n, int type, int value);
+### void spritesetvalue(int n, int type, int value);
+sets the value denoted by value of the type denoted by type for the Sprite denoted by n.
+* `spritesetvalue(i, S_WIDTH, 8);`
 
-int angbetweenspr(int n1, int n2);
+The available values for type are:
+1. S_X	the x co-ordinate
+1. S_Y	the y co-ordinate
+1. S_SPEEDX	the Speed in the x direction
+1. S_SPEEDY	the Speed in the y direction
+1. S_WIDTH	the Width
+1. S_HEIGHT	the Height
+1. S_IS_ONEBIT	whether the Sprite is 1 bit, or not. 1 = True, 0 = False
+1. S_ANGLE	the Angle of the Sprite (0-360)
+1. S_LIVES	number of Lives for the Sprite
+1. S_COLLISION	the ID of the Sprite that this Sprite is currently colliding with
+1. S_SOLID	whether the Sprite is Solid, or not. 1 = True, 0 = False
+1. S_GRAVITY	whether the Sprite is affected by Gravity, or not. 1 = True, 0 = False
+1. S_ON_COLLISION	the Function to execute when the Sprite collides with another Sprite. NB: when entering the name of the Function, just use the name, not the brackets. For example, use bombcollision, not bombcollision().
+1. S_ON_EXIT_SCREEN	the Function to execute when the Sprite moves off Screen. NB: when entering the name of the Function, just use the name, not the brackets. For example, use exit, not exit().
+1. S_IS_SCROLLED	whether the Sprite is scrolled with the Screen, or not. 1 = True, 0 = False
+1. S_FLIP_HORIZONTAL flip Sprite horizontally 1 = True, 0 = False
 
-void getsprite(int n, int address);
+### int angbetweenspr(int n1, int n2);
+returns the angle, in degrees, between the two Sprites denoted by n1 & n2.
+* `x = angbetweenspr(1, 2);`
 
-void putsprite(int n, int x, int y);
+### void getsprite(int n, int address);
+gets the Sprite denoted by address (i.e. the name of the Sprite in its definition) and assigns it to the Sprite denoted by n.
+* `getsprite(1, bird);`
 
-void spritespeed(int n, int speed, int direction);
+### void putsprite(int n, int x, int y);
+puts the Sprite denoted by n at the co-ordinates on the Screen denoted by x & y.
+* `putsprite(1, 5, 60);`
 
-int getspriteinxy(int x, int y);
+### void spritespeed(int n, int speed, int direction);
+Sets the sprite to n speed in the direction (0 - 360 degrees).
+* `spritespeed(1, 12, 120);`
 
-/*type is 
- S_X, S_Y, S_SPEEDX, S_SPEEDY, S_WIDTH, S_HEIGHT, S_IS_ONEBIT,
- S_ANGLE, S_LIVES, S_COLLISION, S_SOLID, S_GRAVITY, S_ON_COLLISION,
- S_ON_EXIT_SCREEN, S_IS_SCROLLED, S_FLIP_HORIZONTAL*/
+### int getspriteinxy(int x, int y);
+Gets the number of the sprite which is in the x & y position
 
 ## Working with geometry
-void putpixel(int x, int y);
+### void putpixel(int x, int y);
+puts a Pixel at the co-ordinates on the Screen denoted by x & y.
+* `putpixel(stars.x,stars.y);`
 
-int getpixel(int x, int y);
+### int getpixel(int x, int y);
+returns the contents of the Pixel at the co-ordinates denoted by x & y.
+* `color = getpixel(x * 2, y * 2);`
 
-void line(int x, int y, int x1, int y1);
+### void line(int x, int y, int x1, int y1);
+draws a line from point x&y to point x1&y1
 
-void rect(int x, int y, int x1, int y1);
+### void rect(int x, int y, int x1, int y1);
+draws a square from point x&y (top left corner) to point x1&y1 (bottom right corner)
 
-void fillrect(int x, int y, int x1, int y1);
+### void fillrect(int x, int y, int x1, int y1);
+draws a filled square from the point x&y (top left corner) to the point x1&y1 (bottom right corner).
 
-void triangle(int x, int y, int x1, int y1, int x2, int y2);
+### void triangle(int x, int y, int x1, int y1, int x2, int y2);
+draws a triangle between points x&y x1&y1 x2&y2
 
-void filltriangle(int x, int y, int x1, int y1, int x2, int y2);
+### void filltriangle(int x, int y, int x1, int y1, int x2, int y2);
+draws a filled triangle between points x&y x1&y1 x2&y2
 
-void circle(int x, int y, int radius);
+### void circle(int x, int y, int r);
+draws a circle with its center at the x&y point and radius r
 
-void fillcircle(int x, int y, int radius);
+### void fillcircle(int x, int y, int r);
+draws a filled circle with its center at the x&y point and radius r
 
 ## Working with strings
-char putchar(char c);
+### char putchar(char c);
+prints a character to the Screen at the current x & y text co-ordinates.
+* `putchar(10);`
 
-int puts(char[] message);
+### int puts(char[] message);
+prints a 1-D char array to the Screen at the current x & y co-ordinates.
+* `puts(“Press any key”);`
 
-int putn(int number);
+### int putn(int number);
+prints an integer in decimal format
 
-int printf(char[] formatString, arg-list...);
+### int printf(char[] formatString, arg-list...);
+prints a line with a specified formatting. Supported %d (number int) %f (number fixed) %s (string) %c (character)
+* `printf("a+b=%d", a + b);`
 
-int getchar();
+### int getchar();
+gets a character from the keyboard. The program is interrupted and waits for the character to be entered.
 
 ## Working with a tile map.
-void loadtile(int adress, int imgwidth, int imgheight, int width, int height);
+### void loadtile(int adress, int imgwidth, int imgheight, int width, int height);
+loads a Tile denoted by address, setting the required width & height, based on the original width & height of the Tile (imgwidth & imgheight).
+* `loadtile(maze, 8, 8, 15, 15);`
 
-void drawtile(int x, int y);
+### void drawtile(int x, int y);
+draws a Tile at the Screen co-ordinates denoted by x & y.
+* `drawtile(4 ,4);`
 
-int gettileinxy(int x, int y); 
+### int gettileinxy(int x, int y); 
+gets the address of the image in a cell at x&y at the Screen co-ordinates denoted by x & y.
+* `x = gettileinxy(x1, y1);`
 
 ## Working with particles
-void setparticle(int gravity, int count, int time);
+### void setparticle(int gravity, int count, int time);
+creates a Particle. The Gravity value is denoted by gravity, where a value of 0 denotes no Gravity and an integer value denotes the amount of Gravity (Added to the speed along the y axis every frame). The number of Particles to be displayed is set by count and the length of Time that the Particle should run for is set by time (in milliseconds).
+* `setparticle(0, 4, 1000);`
 
-void setemitter(int time, int dir, int dir1, int speed);
+### void setemitter(int time, int dir, int dir1, int speed);
+sets the Emitter for the Particle. The time for the Emitter to run is denoted by time (in milliseconds), the x direction is denoted by dir, the y direction is denoted by dir1 and the speed of the Particles is denoted by speed.
+* `setemitter(50, angle - 10, angle + 10, 9);`
 
-void emittersize(int width, int height, int size);
+### void emittersize(int width, int height, int size);
+sets the size of the emitter area (width, height) and the size of the sprite (size)
 
-void drawparticle(int x, int y, int color);
+### void drawparticle(int x, int y, int color);
+draws the Particle at the co-ordinates denoted by x & y and in the colour denoted by color.
+* `drawparticle(64, 64, 6);`
 
 ## Button operation
-int getkey();
-/*key is KEY_UP, KEY_LEFT, KEY_DOWN, KEY_RIGHT, 
-KEY_A, KEY_B, KEY_SELECT, KEY_START */
+### int getkey();
+returns the value of the key currently being pressed on the keyboard. The value returned will be one of the following (the number in brackets is the integer value representing the key):
+KEY_UP (1), KEY_LEFT (4), KEY_DOWN (2), KEY_RIGHT (8), KEY_A (16), KEY_B (32), KEY_SELECT (64), KEY_START (128)
+**NB:** UP, DOWN, LEFT & RIGHT map to the Arrow keys or WASD, A is the z key, B is the x key SELECT is the c key and START is the v key.
+* `key = getkey();`
 
 ## Working with timers
 void settimer(int n, int time);
