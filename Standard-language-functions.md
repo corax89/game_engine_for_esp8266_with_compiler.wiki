@@ -44,7 +44,7 @@ height by w & h.
 * `putimagerle(earth, 0, 0, 16, 16);`
 
 ## Work with palette and colors.
-### void setpallette(int n, int r5g6b5);
+### void setpalette(int n, int r5g6b5);
 changes the Palette colour denoted by n to the colour denoted by
 r5g6b5 (as an RGB value).
 * `setpallette(14, 0xE718);`
@@ -191,33 +191,51 @@ KEY_UP (1), KEY_LEFT (4), KEY_DOWN (2), KEY_RIGHT (8), KEY_A (16), KEY_B (32), K
 * `key = getkey();`
 
 ## Working with timers
-void settimer(int n, int time);
+### int gettimer(int n);
 
-int gettimer(int n);
+returns the current value of the Timer, in milliseconds, denoted by n. Total 8 timers from 0 to 7
 
-/* n: 0 - 7 */
+* `x = gettimer(0);`
+
+### void settimer(int n, int time);
+
+sets the Timer denoted by n to the time, in milliseconds, denoted by time.
+
+* `settimer(0, 1000);`
 
 ## Working with data storage
-int savedata(int name, int array, int count);
+### int savedata(int name, int array, int count);
+Saves the array in flash memory. "name" indicates the name of the storage. Count indicates the number of bytes to be saved. (int and fixed contains two bytes, and the size of the array should be multiplied by two). Returns the number of bytes saved.
 
-int loaddata(int name, int array);
+### int loaddata(int name, int array);
+Uploads previously saved data under the name "name" to an array. Returns the number of bytes loaded.
 
 ## Working with sound and music
-void tone(int freq, int delay);
+### void tone(int freq, int delay);
+Plays the sound at the right frequency for the right time.
 
-void loadrtttl(int address, int isLoop);
+### void loadrtttl(int address, int isLoop);
+Loads a melody in rtttl format into the player. isLoop can be 0 (play once) and 1 (play in a circle).
 
-void playrtttl();
+### void playrtttl();
+Play the melody
 
-void pausertttl();
+### void pausertttl();
+Pause the melody
 
-void stoprtttl();
+### void stoprtttl();
+Stop the melody
 
 ## Mathematical functions
 
-fixed sin(int angle);
-fixed cos(int angle);
-int distance(int x1, int y1, int x2,  int y2);
+### fixed sin(int angle);
+Returns sinus from angle (takes values in degrees from 0 to 360)
+
+### fixed cos(int angle);
+Returns cosinus from angle (takes values in degrees from 0 to 360)
+
+### int distance(int x1, int y1, int x2,  int y2);
+Returns the distance between two points
 
 ## Working with memory
 *int malloc(int size);
