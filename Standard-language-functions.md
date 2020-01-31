@@ -260,8 +260,11 @@ Returns cosinus from angle (takes values in degrees from 0 to 360)
 Returns the distance between two points
 
 ## Working with memory
-*int malloc(int size);
+### *int malloc(int size);
+Allocates memory by returning a pointer or 0 if no memory was allocated.
 
-void free(*int array);
+### void free(*int array);
+Releases previously allocated memory. Accepts pointer.
 
-void memcpy(*int array1, *int array2, int size);
+### void memcpy(*int array1, *int array2, int size);
+Copies Array2 to Array1 with a long "size"
