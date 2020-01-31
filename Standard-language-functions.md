@@ -268,3 +268,7 @@ Releases previously allocated memory. Accepts pointer.
 
 ### void memcpy(*int array1, *int array2, int size);
 Copies Array2 to Array1 with a long "size"
+* `char arr[] = {0,1,2,3,4}'`
+* `char buf[5];`
+* `memcpy(buf, arr, 5);`
+* `putn(buf[2]);`
