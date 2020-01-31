@@ -24,6 +24,10 @@ delays the redrawing of the Screen for a small period of time
 ### void clearscreen();
 Clears the entire screen with the color setbgcolor. Does not affect sprites.
 
+### void setframerate(int fps);
+Changes the framerate in the range of 1-40 frames per second.
+* `setframerate(40);`
+
 ## Image work
 ### void putimage(int address, int x, int y, int w, int h);
 puts an image on the Screen. The image is denoted by address.
@@ -153,6 +157,24 @@ prints a line with a specified formatting. Supported %d (number int) %f (number 
 
 ### int getchar();
 gets a character from the keyboard. The program is interrupted and waits for the character to be entered.
+
+### loadfont(char[] font, char first, char end);
+Load the font picture and initialize the characters from first to end.
+The characters should follow the order according to ASCII.
+* `loadfont(font1, 'a', 'z'); // the picture font1 contains letters A to Z, in ACII order (means A, B, C, D, etc.)`
+
+### setfontsize(int picture_width, int picture_height, int character_width, int character_height);
+Sets the size of the font previously loaded.
+
+* `setfontsize(32, 32, 8, 16); // the size of the picture is 32x32 and the size of each character is 8x16`
+
+### drawstring(char[] text, int x, int y);
+Draws the text on the screen at coordinates x and y.
+
+* `drawstring("lorem ipsum\ndolor sit amet", 9, 25); // the \n is a line-break`
+### drawchar(char character, int x, int y);
+Draws the character on the screen at coordinates x and y.
+* `drawchar("b", 6, 14);`
 
 ## Working with a tile map.
 ### void loadtile(int adress, int imgwidth, int imgheight, int width, int height);
