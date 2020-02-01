@@ -185,6 +185,9 @@ loads a Tile denoted by address, setting the required width & height, based on t
 draws a Tile at the Screen co-ordinates denoted by x & y.
 * `drawtile(4 ,4);`
 
+### void setcollisionmap(int adress); 
+If it is not used, the sprites' collisions with the tiles are checked against the tiles map. Otherwise, they are checked against the collision map. The collision map must be a single bit. Its size is the same as the size of the collision map.
+
 ### int gettileinxy(int x, int y); 
 gets the address of the image in a cell at x&y at the Screen co-ordinates denoted by x & y.
 * `x = gettileinxy(x1, y1);`
